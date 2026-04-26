@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.env
+.venv
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log
+
+# Data (user content, not source code)
+data/
+data-backup-*/
+
+# Config with secrets
+config/config.yaml
+
+# OnePager SKILL.md (if user-specific)
+onepager/SKILL.md

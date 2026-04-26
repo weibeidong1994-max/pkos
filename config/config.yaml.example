@@ -1,0 +1,58 @@
+# PKOS 统一配置模板
+# 复制为 config.yaml 后填入你的实际值
+
+llm:
+  primary:
+    provider: minimax
+    model: minimax-m2.7
+    api_key: "your-api-key-here"
+    base_url: "https://api.minimaxi.com/v1"
+    max_tokens: 196608
+
+input:
+  trigger_keywords: ["保存", "记录", "知识库", "存档", "记下来"]
+  openclaw:
+    notify_url: "http://localhost:8002/openclaw/notify"
+
+paths:
+  inbox: "./data/inbox"
+  wiki: "./data/wiki"
+  output: "./data/output"
+  metrics: "./data/metrics"
+  archive: "./data/archive"
+
+compile:
+  schedule: "0 */6 * * *"
+  min_inbox_items: 1
+  auto_compile: true
+
+spark:
+  schedule: "0 9 * * *"
+  modes:
+    - random_connect
+    - deep_question
+    - time_recall
+  recall_days_range: [7, 90]
+
+output:
+  enabled: true
+  auto_expand_search: true
+  reverse_sync: true
+  retrieval:
+    max_items: 10
+    min_relevance: 0.1
+  templates:
+    genres_dir: "./src/output/templates/genres"
+    channels_dir: "./src/output/templates/channels"
+
+mcp:
+  enabled: true
+  minimax:
+    command: "uvx"
+    api_key: ""
+    api_host: "https://api.minimaxi.com"
+    timeout: 60.0
+
+server:
+  host: "0.0.0.0"
+  port: 8001
